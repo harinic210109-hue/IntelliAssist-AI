@@ -23,6 +23,11 @@ env_values = dotenv_values(env_path)
 
 api_key = env_values.get("GEMINI_API_KEY")
 
+try:
+    api_key = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
+
 client = genai.Client(api_key=api_key) if api_key else None
 @st.cache_resource
 def load_embedding_model():
